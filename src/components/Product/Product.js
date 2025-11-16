@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import styles from './Product.module.scss';
 import ProductImage from './ProductImage';
@@ -8,12 +8,10 @@ const Product = ({ id, name, title, basePrice, colors, sizes }) => {
   const [currentColor, setCurrentColor] = useState(colors[0]);
   const [currentSize, setCurrentSize] = useState(sizes[0].name);
 
-  const getPrice = () => {
+  const price = useMemo(() => {
     const selectedSize = sizes.find(size => size.name === currentSize);
     return basePrice + selectedSize.additionalPrice;
-  };
-
-  const price = getPrice();
+  }, [basePrice, sizes, currentSize]);
 
   return (
     <article className={styles.product}>
